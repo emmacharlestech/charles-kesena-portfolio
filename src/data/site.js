@@ -17,11 +17,11 @@ export const site = {
 
   // Your email address, e.g. "charles@example.com".
   // The contact form opens the visitor's email app addressed to this.
-  email: "",
+  email: "charleskestech@gmail.com",
 
   // Social profiles. Leave LinkedIn empty to hide it.
   github: "https://github.com/emmacharlestech",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/uzoge-charles-1051a321a/",
 
   // Put your CV in the /public folder (e.g. public/cv.pdf) and set this to "/cv.pdf".
   // While empty, the hero button becomes "Request my CV" and scrolls to the contact form.
