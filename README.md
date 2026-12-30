@@ -25,7 +25,7 @@ Everything you'll want to change lives in two files:
 
 - **Email:** set `email` and the contact form will open the visitor's email app addressed to you. Until then the form validates but clearly says it can't send yet.
 - **LinkedIn:** set `linkedin` and the icon appears in the contact section and footer.
-- **CV:** put your PDF at `public/cv.pdf` and set `cvUrl: "/cv.pdf"`. The hero button switches from "Request my CV" to "Download CV".
+- **CV:** put your PDF at `public/cv.pdf` and set `cvUrl: "/cv.pdf"`. The hero button switches from "Request my CV" to "View CV", which opens it in a new tab.
 - **Timeline:** replace each placeholder entry with your real education, training, certificates and experience, and set `placeholder: false`.
 - **Henry's Art:** when the site is live, set its `live` URL and add a screenshot to `public/projects/` as its `image`.
 
