@@ -3,6 +3,9 @@ import { site } from "../data/site.js";
 
 export default function Hero() {
   const hasCv = Boolean(site.cvUrl);
+  // A CV hosted elsewhere (WPS, Google Drive…) opens in a new tab; a PDF in /public downloads directly.
+  const cvIsExternal = /^https?:\/\//.test(site.cvUrl);
+  const cvProps = cvIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : { download: true };
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -37,8 +40,9 @@ export default function Hero() {
               Contact Me
             </a>
             {hasCv ? (
-              <a href={site.cvUrl} className="btn btn--link" download>
+              <a href={site.cvUrl} className="btn btn--link" {...cvProps}>
                 <Icon name="download" size={18} /> Download CV
+                {cvIsExternal && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             ) : (
               <a href="#contact" className="btn btn--link">
