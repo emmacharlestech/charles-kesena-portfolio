@@ -25,7 +25,7 @@ export const site = {
 
   // Put your CV in the /public folder (e.g. public/cv.pdf) and set this to "/cv.pdf".
   // While empty, the hero button becomes "Request my CV" and scrolls to the contact form.
-  cvUrl: "https://global.wps.com/l/cbRadrtyZ7B3lFDw",
+  cvUrl: "/Uzoge-Charles-CV.pdf",
 };
 
 export const navLinks = [

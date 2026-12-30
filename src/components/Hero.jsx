@@ -5,7 +5,7 @@ export default function Hero() {
   const hasCv = Boolean(site.cvUrl);
   // A CV hosted elsewhere (WPS, Google Drive…) opens in a new tab; a PDF in /public downloads directly.
   const cvIsExternal = /^https?:\/\//.test(site.cvUrl);
-  const cvProps = cvIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : { download: true };
+  const cvProps = cvIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : { download: "Uzoge-Charles-CV.pdf" };
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">

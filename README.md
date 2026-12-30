@@ -39,3 +39,11 @@ To deploy a fresh copy elsewhere: import the repo at [vercel.com/new](https://ve
 automatically (build command `npm run build`, output folder `dist`).
 
 If you use a custom domain, update the site address in the SEO tags in `index.html`.
+
+## Update the CV
+
+The downloadable CV is `public/Uzoge-Charles-CV.pdf`, generated from `cv-source/cv.html`.
+
+1. Edit the text in `cv-source/cv.html` (open it in a browser to preview).
+2. Run `node cv-source/build-cv.mjs` to regenerate the PDF (needs Google Chrome installed).
+3. Commit and push — Vercel redeploys with the new CV.

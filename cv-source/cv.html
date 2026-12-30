@@ -1,0 +1,284 @@
+<!doctype html>
+<!--
+  Source for public/Uzoge-Charles-CV.pdf.
+  Edit the text here, then regenerate the PDF (see README, "Update the CV").
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Uzoge Charles – CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #14304f;
+    --navy-2: #1d3d62;
+    --navy-line: rgba(255,255,255,.16);
+    --gold: #f2a93b;
+    --gold-soft: #fbd38d;
+    --ink: #14233a;
+    --text: #3d4a5c;
+    --muted: #6b7686;
+    --line: #e3e8ef;
+    --tint: #f2f5f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    color: var(--text);
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  .page { display: grid; grid-template-columns: 70mm 1fr; width: 210mm; height: 297mm; overflow: hidden; }
+
+  /* ── Sidebar ── */
+  .side {
+    background: linear-gradient(180deg, var(--navy) 0%, #102741 100%);
+    color: #dbe4ef;
+    padding: 12mm 7.5mm 10mm 8.5mm;
+    display: flex; flex-direction: column; gap: 6.2mm;
+  }
+  .photo {
+    width: 36mm; height: 36mm; margin: 0 auto 1mm;
+    border-radius: 50%; padding: 1.1mm;
+    background: conic-gradient(from 200deg, var(--gold), #ffd89a, var(--gold));
+  }
+  .photo img {
+    width: 100%; height: 100%; border-radius: 50%;
+    object-fit: cover; object-position: 50% 18%;
+    border: 1mm solid var(--navy);
+  }
+  .side h2 {
+    font: 700 9.2pt "Sora", sans-serif; letter-spacing: .2em; color: #fff;
+    padding-bottom: 2mm; margin-bottom: 3mm; border-bottom: .35mm solid var(--navy-line);
+  }
+  .side h3 {
+    font: 700 6.8pt "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold); margin: 3.2mm 0 1.6mm;
+  }
+  .side h3:first-of-type { margin-top: 0; }
+  .contact li { display: flex; align-items: center; gap: 2.6mm; margin-bottom: 1.9mm; font-size: 8.2pt; }
+  .contact svg { flex: none; width: 3.6mm; height: 3.6mm; stroke: var(--gold); }
+  .contact a, .contact span { overflow-wrap: anywhere; }
+  .bullets li { position: relative; padding-left: 3.6mm; margin-bottom: 1.1mm; font-size: 8.2pt; }
+  .bullets li::before {
+    content: ""; position: absolute; left: .4mm; top: 1.75mm;
+    width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--gold);
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .pills li {
+    padding: .9mm 2.8mm; border-radius: 99px; font-size: 7.6pt; font-weight: 500;
+    background: rgba(255,255,255,.07); border: .3mm solid rgba(255,255,255,.18); color: #e8eef6;
+  }
+  .pills--gold li { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+  .edu li { margin-bottom: 3mm; }
+  .edu .yr { font-weight: 700; font-size: 7.6pt; color: var(--gold); letter-spacing: .04em; }
+  .edu strong { display: block; color: #fff; font-size: 8.6pt; font-weight: 600; }
+  .edu span { font-size: 8pt; color: #b9c6d6; }
+
+  /* ── Main ── */
+  .main { padding: 12mm 11mm 10mm 10mm; display: flex; flex-direction: column; }
+  .name { font: 800 27pt/1 "Sora", sans-serif; color: var(--ink); letter-spacing: -.01em; }
+  .role { margin-top: 2.4mm; font: 600 9.4pt "Inter", sans-serif; letter-spacing: .06em; color: var(--navy-2); text-transform: uppercase; }
+  .rule { width: 15mm; height: 1mm; border-radius: 1mm; background: var(--gold); margin: 3.4mm 0 5.4mm; }
+
+  .sec { margin-bottom: 5.2mm; }
+  .sec-title {
+    display: flex; align-items: center; gap: 3mm;
+    font: 700 9.2pt "Sora", sans-serif; letter-spacing: .2em; color: var(--ink);
+    margin-bottom: 2.8mm;
+  }
+  .sec-title::after { content: ""; flex: 1; height: .35mm; background: var(--line); }
+  .profile { text-align: justify; font-size: 8.7pt; }
+
+  .job { position: relative; padding-left: 5mm; }
+  .job::before { content: ""; position: absolute; left: .9mm; top: 2.4mm; bottom: 0; width: .35mm; background: var(--line); }
+  .job::after { content: ""; position: absolute; left: 0; top: 1.2mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--gold); }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job-head h4 { font: 700 10.2pt "Sora", sans-serif; color: var(--ink); }
+  .date { flex: none; padding: .7mm 2.6mm; border-radius: 99px; background: var(--tint); font-size: 7.4pt; font-weight: 700; letter-spacing: .06em; color: var(--navy-2); }
+  .org { margin: .6mm 0 2.2mm; color: var(--muted); font-size: 8.4pt; font-weight: 500; }
+  .duties li { position: relative; padding-left: 3.6mm; margin-bottom: 1.3mm; }
+  .duties li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 2mm; height: .4mm; background: var(--ink); }
+  .duties b { color: var(--ink); font-weight: 600; }
+
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+  .card { border: .3mm solid var(--line); border-radius: 3mm; overflow: hidden; background: #fff; }
+  .card img { display: block; width: 100%; height: 27mm; object-fit: cover; object-position: top; }
+  .card-body { padding: 2.8mm 3.2mm 3.2mm; }
+  .card h5 { font: 700 9.4pt "Sora", sans-serif; color: var(--ink); }
+  .card .url { display: inline-block; margin: .4mm 0 1.6mm; font-size: 7.8pt; font-weight: 600; color: #c47d12; }
+  .card p { font-size: 7.8pt; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 2mm; }
+  .tags li { padding: .5mm 2.2mm; border-radius: 99px; background: var(--tint); border: .25mm solid var(--line); font-size: 7pt; color: var(--navy-2); font-weight: 500; }
+
+  .ref { background: var(--tint); border-radius: 3mm; padding: 3.4mm 4.2mm; }
+  .ref strong { color: var(--ink); font-size: 9pt; }
+  .ref .muted { color: var(--muted); margin-left: 2.4mm; }
+  .ref a { display: block; margin-top: .4mm; font-weight: 600; color: var(--navy-2); }
+
+  @media screen {
+    html, body { height: auto; }
+    body { background: #d9dee6; padding: 10mm 0; }
+    .page { margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="photo"><img src="photo-sm.jpg" alt="Uzoge Charles" /></div>
+
+    <section>
+      <h2>CONTACT</h2>
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <a href="tel:+2349034752185">+234 903 475 2185</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <a href="mailto:charleskestech@gmail.com">charleskestech@gmail.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+          <a href="https://charles-kesena-portfolio.vercel.app">charles-kesena-portfolio.vercel.app</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="https://www.linkedin.com/in/uzoge-charles-1051a321a/">linkedin.com/in/uzoge-charles</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>Asaba, Nigeria</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>SKILLS</h2>
+      <h3>Design</h3>
+      <ul class="bullets">
+        <li>UI/UX Design</li>
+        <li>Wireframing &amp; Prototyping</li>
+        <li>Graphic Design &amp; Branding</li>
+        <li>Responsive, Mobile-first Design</li>
+        <li>Layout, Colour &amp; Typography</li>
+      </ul>
+      <h3>Design tools</h3>
+      <ul class="pills pills--gold"><li>Figma</li><li>Canva</li></ul>
+      <h3>Development</h3>
+      <ul class="pills">
+        <li>WordPress</li><li>Elementor</li><li>HTML</li><li>CSS</li><li>PHP</li><li>Frontend &amp; Backend</li>
+      </ul>
+      <h3>Professional</h3>
+      <ul class="bullets">
+        <li>Client &amp; Customer Relations</li>
+        <li>Project Management</li>
+        <li>Communication &amp; Teamwork</li>
+        <li>Leadership &amp; Problem Solving</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>EDUCATION</h2>
+      <ul class="edu">
+        <li>
+          <span class="yr">2017 – 2019</span>
+          <strong>Delta State Polytechnic, Ozoro</strong>
+          <span>Business Administration &amp; Management</span>
+        </li>
+        <li>
+          <span class="yr">2007 – 2013</span>
+          <strong>O'Levels</strong>
+          <span>West African Examinations Council (WAEC)</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>LANGUAGES</h2>
+      <ul class="pills"><li>English (Fluent)</li><li>Isoko</li></ul>
+    </section>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <h1 class="name">UZOGE CHARLES</h1>
+    <p class="role">Web Developer · Graphics &amp; UI/UX Designer</p>
+    <div class="rule"></div>
+
+    <section class="sec">
+      <h2 class="sec-title">PROFILE</h2>
+      <p class="profile">
+        Creative Web Developer and UI/UX Designer with 2+ years of experience designing and building responsive,
+        user-friendly websites for businesses. I turn brand ideas into clean interfaces and eye-catching graphics in
+        Figma and Canva, then bring them to life with WordPress, HTML, CSS and PHP. Because I build what I design, my
+        designs are practical, accessible and ready to launch. I bring strong communication, teamwork, leadership and
+        problem-solving skills to every project.
+      </p>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">WORK EXPERIENCE</h2>
+      <div class="job">
+        <div class="job-head">
+          <h4>Web Developer &amp; Website Designer</h4>
+          <span class="date">2022 – PRESENT</span>
+        </div>
+        <p class="org">MejorTech World</p>
+        <ul class="duties">
+          <li><b>Design and build websites</b> for clients from first layout to launch, using WordPress, Elementor and custom HTML, CSS and PHP.</li>
+          <li><b>Plan page layouts, colour palettes and typography</b> that match each client's brand, and keep every page easy to use on phones.</li>
+          <li><b>Boost performance</b> by refining design parameters, optimising images and simplifying page structure.</li>
+          <li><b>Add new features</b> to existing websites and refresh their designs to make them more appealing and easier to use.</li>
+          <li><b>Create graphics</b> for websites and social media, and maintain client sites across various online platforms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">PORTFOLIO</h2>
+      <div class="work">
+        <article class="card">
+          <img src="reign.jpg" alt="Reign Fashion Empire website" />
+          <div class="card-body">
+            <h5>Reign Fashion Empire</h5>
+            <a class="url" href="https://reignfashionempire.com/">reignfashionempire.com ↗</a>
+            <p>Website for a Nigerian fashion house: bridal, Aso-Ebi, ready-to-wear, kiddies' and menswear, plus a fashion academy. Elegant green-and-gold look, photo-led collection galleries and easy enquiry and booking forms.</p>
+            <ul class="tags"><li>UI Design</li><li>Branding</li><li>Web Development</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <img src="oqevira.jpg" alt="Oqevira website" />
+          <div class="card-body">
+            <h5>Oqevira</h5>
+            <a class="url" href="https://oqevira.vercel.app/">oqevira.vercel.app ↗</a>
+            <p>Launch website for a travel discovery app: bold navy-and-coral design, app screen concepts, a "One app. Seven things." feature layout and a waitlist sign-up with a branded welcome email. Built mobile-first and fast-loading.</p>
+            <ul class="tags"><li>UI/UX Design</li><li>Visual Design</li><li>Web Development</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">REFERENCE</h2>
+      <div class="ref">
+        <strong>Mr Chukwuemeka Joseph</strong><span class="muted">MejorTech World</span>
+        <a href="mailto:joe.techprojects@gmail.com">joe.techprojects@gmail.com</a>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
